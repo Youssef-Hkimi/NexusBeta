@@ -113,9 +113,9 @@ export function SiteNavbar() {
                       <ShieldCheck className="size-4 text-emerald-500" />
                       <div><p className="text-sm font-medium">Nexus Hub is live</p><p className="text-xs text-muted">Your listing passed the latest status check.</p></div>
                     </Dropdown.Item>
-                    <Dropdown.Item id="likes" textValue="Like milestone">
+                    <Dropdown.Item id="likes" textValue="Vote milestone">
                       <ThumbsUp className="size-4 text-accent" />
-                      <div><p className="text-sm font-medium">New like milestone</p><p className="text-xs text-muted">Lofi Girl reached 10K likes.</p></div>
+                      <div><p className="text-sm font-medium">New vote milestone</p><p className="text-xs text-muted">Lofi Girl reached 10K votes.</p></div>
                     </Dropdown.Item>
                     <Dropdown.Item id="announcement" textValue="Nexus announcement">
                       <Megaphone className="size-4 text-violet-400" />
@@ -130,6 +130,7 @@ export function SiteNavbar() {
                 className="hidden items-center gap-2 rounded-full border border-border bg-default/50 py-1 pr-2.5 pl-1 sm:inline-flex"
               >
                 <Avatar className="size-8">
+                  {user.avatarUrl ? <Avatar.Image alt="" src={user.avatarUrl} /> : null}
                   <Avatar.Fallback className="bg-accent/20 text-xs font-bold text-accent">
                     {initials(accountName ?? user.username)}
                   </Avatar.Fallback>
